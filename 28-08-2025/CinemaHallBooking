@@ -1,0 +1,59 @@
+public class CinemaHallBooking {
+
+    public static void main(String[] args) {
+        int rows = 5;
+        int cols = 10;
+        int[][] seats = new int[rows][cols]; 
+
+        bookFamily(seats, 3); 
+        bookFamily(seats, 3); 
+        bookFamily(seats, 3); 
+        bookFamily(seats, 3); 
+
+        printSeats(seats);
+    }
+
+    public static void bookFamily(int[][] seats, int size) {
+        int rows = seats.length;
+        int cols = seats[0].length;
+        boolean booked = false;
+
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col <= cols - size; col++) { // check for 'size' consecutive seats
+                boolean available = true;
+                // Check if consecutive seats are free
+                for (int k = 0; k < size; k++) {
+                    if (seats[row][col + k] == 1) {
+                        available = false;
+                        break;
+                    }
+                }
+                if (available) {
+                    // Book the seats
+                    for (int k = 0; k < size; k++) {
+                        seats[row][col + k] = 1;
+                    }
+                    System.out.println("Booked at Row " + (row + 1) + ", Seats " + (col + 1) + " to " + (col + size));
+                    booked = true;
+                    return;
+                }
+            }
+        }
+
+        if (!booked) {
+            System.out.println("Not available");
+        }
+    }
+
+    // Function to display current seating
+    public static void printSeats(int[][] seats) {
+        System.out.println("\nCinema Hall Seating (0=Available, 1=Booked):");
+        for (int i = 0; i < seats.length; i++) {
+            System.out.print("Row " + (i + 1) + ": ");
+            for (int j = 0; j < seats[i].length; j++) {
+                System.out.print(seats[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}
